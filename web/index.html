@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ec">
+  <meta name="description" content="شطرنج وزیرساز؛ بازی و تحلیل شطرنج در مرورگر با Stockfish.">
+  <title>Cheese | شطرنج وزیرساز</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Cheese - خانه"><span class="brand-mark">♛</span><span><strong>CHEESE</strong><small>CHESS STUDIO</small></span></a>
+    <div class="top-right"><span class="local-dot"></span><span>اجرا روی دستگاه شما</span></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><div class="eyebrow"><span></span> یک بازی متفاوت</div><h1>راهی به سوی <em>وزیر.</em></h1><p>فکر کن، پیاده‌ات را پیش ببر و یک وزیر تازه بساز.</p></div>
+      <div class="intro-badge"><span>♛</span><div><strong>هدف بازی</strong><small>اول وزیر، بعد پیروزی</small></div></div>
+    </section>
+    <div class="layout">
+      <section class="board-panel" aria-label="صفحه بازی">
+        <div class="player-row opponent"><div class="player-info"><span class="avatar dark-avatar">♞</span><span><strong id="top-name">مهره‌های سیاه</strong><small id="top-sub">BLACK PIECES</small></span></div><span id="top-turn" class="turn-tag">سیاه</span></div>
+        <div id="board" class="board" role="grid" aria-label="صفحه شطرنج"></div>
+        <div class="player-row"><div class="player-info"><span class="avatar light-avatar">♙</span><span><strong id="bottom-name">مهره‌های سفید</strong><small id="bottom-sub">WHITE PIECES</small></span></div><span id="bottom-turn" class="turn-tag">سفید</span></div>
+        <div class="board-toolbar">
+          <button id="undo" class="subtle-button" type="button"><span>↶</span> بازگشت</button>
+          <button id="flip" class="subtle-button" type="button"><span>⇅</span> چرخش صفحه</button>
+          <button id="new-game" class="subtle-button" type="button"><span>↺</span> بازی جدید</button>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <section class="card status-card">
+          <div class="card-head"><span class="section-label">وضعیت بازی</span><span class="live"><i></i> زنده</span></div>
+          <div class="status-line"><div class="status-icon" id="status-icon">♟</div><div><strong id="status-title">نوبت سفید است</strong><p id="status-detail" aria-live="polite">یک مهره را انتخاب کنید.</p></div></div>
+          <div class="progress-grid"><div><small>وزیرهای ساخته‌شده</small><strong><span id="white-promotions">۰</span> <span class="divider">/</span> <span id="black-promotions">۰</span></strong><span class="caption">سفید / سیاه</span></div><div class="progress-icon">♛</div></div>
+        </section>
+        <section class="card controls-card">
+          <div class="card-head"><span class="section-label">اتاق بازی</span><span class="tiny-label">GAME SETTINGS</span></div>
+          <label for="mode">حالت بازی</label>
+          <div class="select-wrap"><select id="mode"><option value="analysis">تمرین آزاد · هر دو رنگ</option><option value="white">بازی با موتور · من سفید</option><option value="black">بازی با موتور · من سیاه</option></select></div>
+          <label for="engine-type">قدرت موتور</label>
+          <div class="select-wrap"><select id="engine-type"><option value="lite">سبک · مناسب گوشی</option><option value="full">کامل · دانلود حدود ۱۰۰ مگابایت</option></select></div>
+          <button class="primary-button" id="hint" type="button"><span class="button-sparkle">✦</span> پیشنهاد حرکت <span class="button-arrow">←</span></button>
+          <p class="hint-note">پیشنهاد برای رنگی است که نوبت اوست.</p>
+        </section>
+        <section class="card suggestion-card" id="suggestion-card">
+          <div class="card-head"><span class="section-label">تحلیل وزیرساز</span><span class="tiny-label">CHEESE ENGINE</span></div>
+          <div id="suggestion-empty" class="empty-state"><div class="empty-icon">✳</div><div><strong>به یک ایده نیاز داری؟</strong><p>از موتور بخواه حرکت بعدی را پیشنهاد دهد.</p></div></div>
+          <div id="suggestion-result" class="suggestion-result" hidden><span class="suggestion-piece">✦</span><div><small>حرکت پیشنهادی</small><strong id="suggestion-move"></strong><p id="suggestion-eval"></p></div></div>
+          <div id="engine-message" class="engine-message" aria-live="polite"></div>
+        </section>
+        <section class="card moves-card"><div class="card-head"><span class="section-label">حرکت‌ها</span><span class="tiny-label">MOVE HISTORY</span></div><div id="moves" class="moves-list"><span class="empty-moves">هنوز حرکتی انجام نشده است.</span></div></section>
+      </aside>
+    </div>
+    <footer><span>CHEESE <b>✳</b> CHESS STUDIO</span><span>مبتنی بر Stockfish 19 · بدون ارسال بازی به سرور</span></footer>
+  </main>
+  <dialog id="promotion-dialog" aria-labelledby="promotion-title"><h2 id="promotion-title">انتخاب مهره</h2><p>پیاده‌ات به چه مهره‌ای ارتقا پیدا کند؟</p><div class="promotion-options" id="promotion-options"></div><button id="cancel-promotion" class="subtle-button">انصراف</button></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

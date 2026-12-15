@@ -1,5 +1,19 @@
 {
+  "name": "cheese-queen-chess",
+  "version": "0.2.0",
   "private": true,
-  "description": "Optional Stockfish 19 WebAssembly backend for local testing",
-  "dependencies": { "stockfish": "19.0.2" }
+  "type": "module",
+  "description": "Mobile-friendly queen-promotion chess, powered by Stockfish",
+  "scripts": {
+    "build": "node tools/build-web.mjs",
+    "test": "npm run build && node --test web/tests/*.test.js"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "stockfish": "19.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "^26.1.0"
+  }
 }
