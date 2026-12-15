@@ -15,8 +15,8 @@
   </header>
   <main class="shell">
     <section class="intro">
-      <div><div class="eyebrow"><span></span> یک بازی متفاوت</div><h1>راهی به سوی <em>وزیر.</em></h1><p>فکر کن، پیاده‌ات را پیش ببر و یک وزیر تازه بساز.</p></div>
-      <div class="intro-badge"><span>♛</span><div><strong>هدف بازی</strong><small>اول وزیر، بعد پیروزی</small></div></div>
+      <div><div class="eyebrow"><span></span> یک بازی متفاوت</div><h1>راهی به سوی <em>وزیر.</em></h1><p>فکر کن، پیاده‌ات را پیش ببر و وزیرهای بیشتری بساز و نگه دار.</p></div>
+      <div class="intro-badge"><span>♛</span><div><strong>هدف بازی</strong><small>وزیرهای بیشتر، بازی امن‌تر</small></div></div>
     </section>
     <div class="layout">
       <section class="board-panel" aria-label="صفحه بازی">
@@ -33,7 +33,7 @@
         <section class="card status-card">
           <div class="card-head"><span class="section-label">وضعیت بازی</span><span class="live"><i></i> زنده</span></div>
           <div class="status-line"><div class="status-icon" id="status-icon">♟</div><div><strong id="status-title">نوبت سفید است</strong><p id="status-detail" aria-live="polite">یک مهره را انتخاب کنید.</p></div></div>
-          <div class="progress-grid"><div><small>وزیرهای ساخته‌شده</small><strong><span id="white-promotions">۰</span> <span class="divider">/</span> <span id="black-promotions">۰</span></strong><span class="caption">سفید / سیاه</span></div><div class="progress-icon">♛</div></div>
+          <div class="progress-grid"><div><small>وزیرهای ساخته‌شده</small><strong><span id="white-promotions">۰</span> <span class="divider">/</span> <span id="black-promotions">۰</span></strong><span class="caption">سفید / سیاه</span><span class="queen-count">وزیرهای روی صفحه: <b id="white-queens">۱</b> / <b id="black-queens">۱</b></span></div><div class="progress-icon">♛</div></div>
         </section>
         <section class="card controls-card">
           <div class="card-head"><span class="section-label">اتاق بازی</span><span class="tiny-label">GAME SETTINGS</span></div>
@@ -41,14 +41,23 @@
           <div class="select-wrap"><select id="mode"><option value="analysis">تمرین آزاد · هر دو رنگ</option><option value="white">بازی با موتور · من سفید</option><option value="black">بازی با موتور · من سیاه</option></select></div>
           <label for="engine-type">قدرت موتور</label>
           <div class="select-wrap"><select id="engine-type"><option value="lite">سبک · مناسب گوشی</option><option value="full">کامل · دانلود حدود ۱۰۰ مگابایت</option></select></div>
+          <label for="thinking-time">زمان فکر کردن برای هر حرکت</label>
+          <div class="select-wrap"><select id="thinking-time"><option value="3000">سریع · حدود ۳ ثانیه</option><option value="8000" selected>دقیق‌تر · حدود ۸ ثانیه</option><option value="20000">عمیق‌تر · حدود ۲۰ ثانیه</option></select></div>
+          <p class="hint-note">تحلیل بیشتر معمولاً بهتر است، اما نتیجه را تضمین نمی‌کند.</p>
           <button class="primary-button" id="hint" type="button"><span class="button-sparkle">✦</span> پیشنهاد حرکت <span class="button-arrow">←</span></button>
+          <div class="engine-progress" id="engine-progress" hidden>
+            <div class="progress-heading"><strong id="engine-progress-label">آماده‌سازی موتور…</strong><span id="engine-progress-percent"></span></div>
+            <progress id="engine-progress-bar" max="100" aria-label="پیشرفت بارگیری موتور"></progress>
+            <small id="engine-progress-detail">بارگیری از شبکه یا حافظهٔ مرورگر انجام می‌شود.</small>
+          </div>
+          <div id="engine-message" class="engine-message" aria-live="polite"></div>
+          <button id="cancel-engine" class="cancel-engine" type="button" hidden>لغو بارگیری یا تحلیل</button>
           <p class="hint-note">پیشنهاد برای رنگی است که نوبت اوست.</p>
         </section>
         <section class="card suggestion-card" id="suggestion-card">
           <div class="card-head"><span class="section-label">تحلیل وزیرساز</span><span class="tiny-label">CHEESE ENGINE</span></div>
           <div id="suggestion-empty" class="empty-state"><div class="empty-icon">✳</div><div><strong>به یک ایده نیاز داری؟</strong><p>از موتور بخواه حرکت بعدی را پیشنهاد دهد.</p></div></div>
           <div id="suggestion-result" class="suggestion-result" hidden><span class="suggestion-piece">✦</span><div><small>حرکت پیشنهادی</small><strong id="suggestion-move"></strong><p id="suggestion-eval"></p></div></div>
-          <div id="engine-message" class="engine-message" aria-live="polite"></div>
         </section>
         <section class="card moves-card"><div class="card-head"><span class="section-label">حرکت‌ها</span><span class="tiny-label">MOVE HISTORY</span></div><div id="moves" class="moves-list"><span class="empty-moves">هنوز حرکتی انجام نشده است.</span></div></section>
       </aside>

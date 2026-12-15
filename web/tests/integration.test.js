@@ -14,7 +14,7 @@ class StockfishWorker {
     this.proc.on('error', error => this.onerror?.(error));
     createInterface({input:this.proc.stdout}).on('line', line => this.onmessage?.({data:line}));
   }
-  postMessage(message) { this.proc.stdin.write(message + '\n'); }
+  postMessage(message) { if (typeof message === 'string') this.proc.stdin.write(message + '\n'); }
   terminate() { this.proc.kill(); }
 }
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -43,6 +43,7 @@ test('board, legal moves, real engine suggestion and reload', {timeout:30000}, a
   d.querySelector('[data-square="e4"]').click();
   assert.match(d.querySelector('#moves').textContent,/e4/);
   assert.match(d.querySelector('#status-title').textContent,/سیاه/);
+  d.querySelector('#thinking-time').value = '3000';
   d.querySelector('#hint').click();
   await until(() => !d.querySelector('#suggestion-result').hidden || !!d.querySelector('#engine-message').textContent && !d.querySelector('#hint').disabled);
   assert.equal(d.querySelector('#engine-message').textContent,'');
@@ -67,5 +68,36 @@ test('promotion dialog permits underpromotion without counting a queen', () => {
   d.querySelector('[aria-label="اسب"]').click();
   assert.equal(d.querySelector('#white-promotions').textContent,'۰');
   assert.match(d.querySelector('#moves').textContent,/a8=N/);
+  dom.window.close();
+});
+
+test('download status displays actual progress and cancel ignores stale updates', async () => {
+  let instance;
+  class Port { close() { this.closed = true; } emit(data) { if (!this.closed) this.onmessage?.({data}); } }
+  class Channel { constructor() { this.port1 = new Port(); this.port2 = {peer:this.port1}; } }
+  class SlowWorker {
+    constructor() { instance = this; }
+    postMessage(message) { if (typeof message === 'object') this.port = message.progressPort.peer; }
+    terminate() { this.terminated = true; }
+  }
+  const html = readFileSync('dist/index.html', 'utf8');
+  const dom = new JSDOM(html, {url:'http://localhost:4173/', runScripts:'outside-only', pretendToBeVisual:true});
+  dom.window.Worker = SlowWorker; dom.window.MessageChannel = Channel;
+  dom.window.eval(readFileSync('dist/app.js','utf8'));
+  const d=dom.window.document;
+  d.querySelector('#engine-type').value='full';
+  d.querySelector('#hint').click();
+  instance.port.emit({loaded:25,total:100});
+  assert.equal(d.querySelector('#engine-progress-percent').textContent,'۲۵٪');
+  assert.equal(d.querySelector('#engine-progress-bar').value,25);
+  assert.equal(d.querySelector('#engine-progress').hidden,false);
+  const oldPort=instance.port;
+  d.querySelector('#cancel-engine').click();
+  await sleep(0);
+  assert.equal(instance.terminated,true);
+  oldPort.emit({loaded:50,total:100});
+  assert.equal(d.querySelector('#engine-progress').hidden,true);
+  assert.match(d.querySelector('#engine-message').textContent,/لغو/);
+  assert.equal(d.querySelector('#hint').disabled,false);
   dom.window.close();
 });

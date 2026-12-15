@@ -1,8 +1,8 @@
-// The same root-policy weights as cheese/policy.py. Stockfish scores remain
-// approximate chess evaluations; the policy cannot guarantee a safe move.
+// Browser-only multi-queen policy; Stockfish evaluations are estimates, not
+// proof that a move is safe. This is distinct from the Python UCI policy.
 import { Chess } from 'chess.js';
 
-export const WEIGHTS = Object.freeze({ safetyMargin: 180, promotionBonus: 1600,
+export const WEIGHTS = Object.freeze({ safetyMargin: 120, promotionBonus: 1000, queenLossPenalty: 1400,
   passer: [0, 0, 8, 18, 45, 120, 300, 0], pawnValue: 30,
   doubledPenalty: 24, isolatedPenalty: 14, promotionStrength: 100 });
 
@@ -46,16 +46,26 @@ function cloneGame(game) {
   return copy;
 }
 
-function pvPromotes(game, pv, color) {
+function queenCount(game, color) {
+  return game.board().flat().filter(p => p?.color === color && p.type === 'q').length;
+}
+
+// Follow legal PV moves, accounting for newly promoted queens as well as
+// existing ones. A queen loss later in the PV is weaker evidence, but useful.
+function pvQueenFeatures(game, pv, color) {
   const copy = new Chess(game.fen());
+  let previous = queenCount(copy, color), losses = 0, promotions = 0;
   for (const uci of pv) {
     try {
       const turn = copy.turn();
       const move = uciMove(copy, uci);
-      if (turn === color && move.piece === 'p' && move.promotion === 'q') return true;
-    } catch { return false; }
+      const count = queenCount(copy, color);
+      if (count < previous) losses += previous - count;
+      if (turn === color && move.promotion === 'q') promotions++;
+      previous = count;
+    } catch { break; }
   }
-  return false;
+  return {losses, promotions};
 }
 
 export function safetyScore(info) {
@@ -74,23 +84,38 @@ export function chooseMove(game, analyses, weights = WEIGHTS) {
   }
   if (!candidates.size) throw new Error('موتور حرکت معتبری ارائه نکرد. دوباره تلاش کنید.');
   const values = [...candidates.values()];
-  const active = !hasPromoted(game, color) && weights.promotionStrength > 0 &&
-    game.board().flat().some(p => p?.type === 'p' && p.color === color);
-  if (!active) {
-    const raw = x => x.kind === 'mate' ? (x.score > 0 ? 100000 - x.score : -100000 - x.score) : x.score;
-    return values.reduce((a, b) => raw(b) > raw(a) ? b : a);
-  }
   const best = Math.max(...values.map(safetyScore));
+  // Never choose a reported forced loss over a non-losing alternative merely
+  // because the promotion heuristic has a large reward.
+  let safe = values.filter(x => safetyScore(x) >= best - weights.safetyMargin);
+  const nonLosingMate = safe.filter(x => !(x.kind === 'mate' && x.score <= 0));
+  if (nonLosingMate.length) safe = nonLosingMate;
+  else if (safe.every(x => x.kind === 'mate' && x.score < 0)) {
+    // With only forced losses, prefer the line that survives longest.
+    return safe.reduce((a, b) => b.score < a.score ? b : a);
+  }
+  // Do not prefer a drawn game over a safe continuation (including a win).
+  const continuing = safe.filter(item => {
+    const copy = cloneGame(game);
+    uciMove(copy, item.pv[0]);
+    return !copy.isDraw();
+  });
+  if (continuing.length) safe = continuing;
   const base = pawnFeatures(game, color, weights);
-  const safe = values.filter(x => safetyScore(x) >= best - weights.safetyMargin);
+  const hasPawns = game.board().flat().some(p => p?.type === 'p' && p.color === color);
   const rank = item => {
     const copy = cloneGame(game);
     const move = uciMove(copy, item.pv[0]);
+    const projected = pvQueenFeatures(game, item.pv, color);
     let feature = pawnFeatures(copy, color, weights) - base;
     if (move.promotion === 'q') feature += weights.promotionBonus;
-    else if (pvPromotes(game, item.pv, color)) feature += 450;
-    if (copy.isCheckmate() && move.promotion !== 'q') feature -= 1000;
-    if (copy.isThreefoldRepetition() || copy.isDrawByFiftyMoves()) feature -= 100;
+    else if (projected.promotions) feature += 300;
+    // Protect all queens, including promoted ones. Never treat a single PV as proof.
+    feature -= projected.losses * weights.queenLossPenalty;
+    // Delay mate while our pawns remain only if another candidate survives the
+    // safety filter; avoid draws where a non-draw alternative is available.
+    if (hasPawns && copy.isCheckmate()) feature -= 900;
+    if (copy.isDraw()) feature -= 700;
     return safetyScore(item) + feature * weights.promotionStrength / 100;
   };
   return safe.reduce((a, b) => rank(b) > rank(a) ? b : a);
