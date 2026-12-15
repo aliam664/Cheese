@@ -1,0 +1,28 @@
+{
+  "engine": "stockfish@19.0.2 lite",
+  "ms_per_cheese_move": 300,
+  "max_plies": 100,
+  "seed": "0x5eed1234",
+  "opponent": "seeded random legal moves",
+  "warning": "Smoke test only; budget differs from browser defaults and sample is too small to measure strength.",
+  "games": [
+    {
+      "game": 1,
+      "cheese": "w",
+      "plies": 47,
+      "outcome": "win",
+      "promotions": 2,
+      "queens_remaining": 3,
+      "pgn": "[Event \"?\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n\n1. d4 c6 2. e4 Qb6 3. Nc3 d5 4. exd5 a5 5. dxc6 e5 6. cxb7 f6 7. Bb5+ Kf7 8. bxc8=Q Na6 9. Be8+ Ke7 10. dxe5 Qb8 11. exf6+ Kxf6 12. h4 Qf4 13. g4 Rb8 14. g5+ Qxg5 15. hxg5+ Ke5 16. a4 Ba3 17. f3 Rb3 18. g6 Rb7 19. gxh7 Be7 20. f4+ Kf6 21. hxg8=Q Bd6 22. b4 Bxb4 23. Qd4+ Ke7 24. Qgxg7# *"
+    },
+    {
+      "game": 2,
+      "cheese": "b",
+      "plies": 70,
+      "outcome": "win",
+      "promotions": 2,
+      "queens_remaining": 2,
+      "pgn": "[Event \"?\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n\n1. Nh3 e5 2. Ng1 d5 3. b4 Bxb4 4. h3 c5 5. Ba3 Bxa3 6. Nxa3 Ne7 7. Rc1 Qa5 8. Rb1 Qxa3 9. g4 c4 10. Nf3 a5 11. d3 b5 12. Nh4 h5 13. dxc4 bxc4 14. Ng2 d4 15. h4 c3 16. e4 Qxa2 17. gxh5 a4 18. Nf4 a3 19. h6 Rxh6 20. Ke2 f5 21. Qe1 g5 22. Rb6 d3+ 23. Kf3 d2 24. Rb1 Qxc2 25. Rh2 g4+ 26. Kg3 Qa2 27. Ng2 dxe1=B 28. Bd3 c2 29. Nxe1 cxb1=Q 30. Ng2 f4+ 31. Nxf4 exf4+ 32. Kxf4 Qd2+ 33. Ke5 a2 34. Bxb1 axb1=Q 35. f3 Qd6# *"
+    }
+  ]
+}

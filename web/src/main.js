@@ -1,11 +1,12 @@
 import { Chess } from 'chess.js';
 import { BrowserEngine } from './engine.js';
-import { chooseMove, hasPromoted, uciMove } from './policy.js';
+import { chooseMove, uciMove } from './policy.js';
 
 const $ = id => document.getElementById(id);
 const boardEl = $('board');
 const modeEl = $('mode');
 const typeEl = $('engine-type');
+const timeEl = $('thinking-time');
 const hintEl = $('hint');
 const statusTitle = $('status-title');
 const statusDetail = $('status-detail');
@@ -21,10 +22,11 @@ let engine = null;
 let enginePromise = null;
 let generation = 0;
 let lastError = '';
+let engineState = null;
 const storageKey = 'cheese-mobile-game-v1';
 
 function save() {
-  try { localStorage.setItem(storageKey, JSON.stringify({moves: game.history({verbose: true}).map(m => m.lan), mode: modeEl.value, type: typeEl.value, flipped})); } catch { /* private browsing / quota */ }
+  try { localStorage.setItem(storageKey, JSON.stringify({moves: game.history({verbose: true}).map(m => m.lan), mode: modeEl.value, type: typeEl.value, time: timeEl.value, flipped})); } catch { /* private browsing / quota */ }
 }
 function restore() {
   try {
@@ -35,6 +37,7 @@ function restore() {
     game = restored;
     if (['analysis', 'white', 'black'].includes(saved.mode)) modeEl.value = saved.mode;
     if (['lite', 'full'].includes(saved.type)) typeEl.value = saved.type;
+    if (['3000', '8000', '20000'].includes(saved.time)) timeEl.value = saved.time;
     flipped = !!saved.flipped;
   } catch { game = new Chess(); }
 }
@@ -45,10 +48,16 @@ function invalidate() {
   enginePromise = null;
   busy = false;
   lastError = '';
+  engineState = null;
 }
 async function getEngine() {
   if (!enginePromise) {
-    engine = new BrowserEngine(typeEl.value);
+    const run = generation;
+    engine = new BrowserEngine(typeEl.value, state => {
+      if (run !== generation || !busy) return;
+      engineState = state;
+      renderProgress();
+    });
     enginePromise = engine.start();
   }
   await enginePromise;
@@ -67,6 +76,20 @@ function statusText() {
   if (game.isInsufficientMaterial()) return 'بازی به علت کمبود مهره مساوی شد.';
   if (game.isDraw()) return 'بازی مساوی شد.';
   return `نوبت ${game.turn() === 'w' ? 'سفید' : 'سیاه'} است`;
+}
+function renderProgress() {
+  const panel = $('engine-progress');
+  const bar = $('engine-progress-bar');
+  panel.hidden = !busy;
+  if (!busy) return;
+  const phase = engineState?.phase || 'loading';
+  statusDetail.textContent = phase === 'ready' ? 'موتور در حال فکر کردن است…' : 'موتور در حال بارگیری و آماده‌سازی است…';
+  const progress = phase === 'loading' && Number.isFinite(engineState?.loaded) && engineState.total > 0
+    ? Math.max(0, Math.min(100, Math.floor(engineState.loaded / engineState.total * 100))) : null;
+  $('engine-progress-label').textContent = phase === 'loading' ? 'بارگیری موتور…' : phase === 'initializing' ? 'آماده‌سازی موتور…' : 'تحلیل حرکت‌ها…';
+  $('engine-progress-percent').textContent = progress === null ? '' : `${formatNumber(progress)}٪`;
+  if (progress === null) bar.removeAttribute('value'); else bar.value = progress;
+  $('engine-progress-detail').textContent = phase === 'loading' ? 'بارگیری از اینترنت یا حافظهٔ مرورگر انجام می‌شود.' : phase === 'initializing' ? 'بارگیری پایان یافت؛ موتور در حال آماده‌سازی است.' : `موتور در حال بررسی وزیرها و پیاده‌هاست؛ زمان تقریبی ${formatNumber(Number(timeEl.value) / 1000)} ثانیه.`;
 }
 function render() {
   const history = game.history({verbose: true});
@@ -93,10 +116,13 @@ function render() {
   }
   boardEl.replaceChildren(fragment);
   statusTitle.textContent = statusText();
-  statusDetail.textContent = busy ? 'موتور در حال فکر کردن است…' : game.isGameOver() ? 'می‌توانید یک بازی جدید شروع کنید.' : game.isCheck() ? 'شاه در کیش است.' : 'روی مهره و سپس خانهٔ مقصد بزنید.';
+  statusDetail.textContent = busy ? (engineState?.phase === 'ready' ? 'موتور در حال فکر کردن است…' : 'موتور در حال بارگیری و آماده‌سازی است…') : game.isGameOver() ? 'می‌توانید یک بازی جدید شروع کنید.' : game.isCheck() ? 'شاه در کیش است.' : 'روی مهره و سپس خانهٔ مقصد بزنید.';
   $('status-icon').textContent = busy ? '✦' : game.isGameOver() ? '♛' : '♟';
   $('white-promotions').textContent = formatNumber(promotions('w'));
   $('black-promotions').textContent = formatNumber(promotions('b'));
+  const pieces = game.board().flat();
+  $('white-queens').textContent = formatNumber(pieces.filter(p => p?.type === 'q' && p.color === 'w').length);
+  $('black-queens').textContent = formatNumber(pieces.filter(p => p?.type === 'q' && p.color === 'b').length);
   const topColor = flipped ? 'w' : 'b', bottomColor = flipped ? 'b' : 'w';
   for (const [prefix, color] of [['top',topColor], ['bottom',bottomColor]]) {
     $(`${prefix}-name`).textContent = color === 'w' ? 'مهره‌های سفید' : 'مهره‌های سیاه';
@@ -105,6 +131,9 @@ function render() {
     $(`${prefix}-turn`).classList.toggle('active', !game.isGameOver() && game.turn() === color);
   }
   hintEl.disabled = busy || game.isGameOver();
+  timeEl.disabled = busy;
+  $('cancel-engine').hidden = !busy;
+  renderProgress();
   const retryComputer = humanColor() && game.turn() !== humanColor();
   hintEl.innerHTML = busy ? '<span class="button-sparkle">✦</span> در حال فکر کردن…' : retryComputer ? '<span class="button-sparkle">✦</span> تلاش دوباره برای حرکت موتور' : '<span class="button-sparkle">✦</span> پیشنهاد حرکت <span class="button-arrow">←</span>';
   $('suggestion-empty').hidden = !!suggestion;
@@ -113,7 +142,7 @@ function render() {
     $('suggestion-move').textContent = suggestion.san;
     $('suggestion-eval').textContent = suggestion.evaluation;
   }
-  engineMessage.textContent = lastError || (busy ? (typeEl.value === 'full' ? 'بارگیری نخست نسخهٔ کامل ممکن است زمان‌بر باشد.' : 'در حال بررسی حرکت‌ها…') : '');
+  engineMessage.textContent = lastError;
   const moves = $('moves');
   if (!history.length) moves.innerHTML = '<span class="empty-moves">هنوز حرکتی انجام نشده است.</span>';
   else {
@@ -133,12 +162,12 @@ function maybeComputerMove() {
 async function analyze(play = false) {
   if (busy || game.isGameOver()) return;
   const run = generation;
-  selected = null; suggestion = null; lastError = ''; busy = true; render();
+  selected = null; suggestion = null; lastError = ''; engineState = engine && engine.started ? {phase:'ready'} : {phase:'loading'}; busy = true; render();
   try {
     const backend = await getEngine();
     if (run !== generation) return;
-    // A longer budget improves mobile results but still avoids blocking the UI.
-    const lines = await backend.analyze(game, typeEl.value === 'full' ? 1800 : 1000);
+    engineState = {phase: 'ready'}; renderProgress();
+    const lines = await backend.analyze(game, Number(timeEl.value));
     if (run !== generation) return;
     const choice = chooseMove(game, lines);
     const trial = new Chess(game.fen());
@@ -191,6 +220,8 @@ boardEl.addEventListener('click', event => {
   suggestion = null; render();
 });
 $('cancel-promotion').addEventListener('click', () => $('promotion-dialog').close());
+$('cancel-engine').addEventListener('click', () => { invalidate(); lastError = 'عملیات لغو شد. برای ادامه دوباره تلاش کنید.'; render(); });
+timeEl.addEventListener('change', () => { save(); render(); });
 $('hint').addEventListener('click', () => void analyze(!!humanColor() && game.turn() !== humanColor()));
 $('flip').addEventListener('click', () => { flipped = !flipped; save(); render(); });
 $('new-game').addEventListener('click', () => { invalidate(); game = new Chess(); selected = null; suggestion = null; save(); render(); maybeComputerMove(); });
