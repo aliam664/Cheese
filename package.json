@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Optional Stockfish 19 WebAssembly backend for local testing",
+  "dependencies": { "stockfish": "19.0.2" }
+}
