@@ -1,0 +1,79 @@
+{
+  "date_utc": "2026-12-15T11:41:49.266981+00:00",
+  "settings": {
+    "stockfish": "node_modules/stockfish/bin/stockfish-19-single.js",
+    "opponent_stockfish": "node_modules/stockfish/bin/stockfish-19-lite-single.js",
+    "opponent_skill": 0,
+    "opponent_movetime": 0.05,
+    "games": 6,
+    "seed": 1400,
+    "movetime": 0.2,
+    "safety": 180,
+    "strength": 100,
+    "max_plies": 250,
+    "workers": 2,
+    "output": "results/stockfish-skill0.json"
+  },
+  "rows": [
+    {
+      "game": 1,
+      "seed": 1400,
+      "color": "white",
+      "promoted": true,
+      "promotion_move": 23,
+      "result": "1-0",
+      "outcome": "CHECKMATE",
+      "plies": 75
+    },
+    {
+      "game": 2,
+      "seed": 1401,
+      "color": "black",
+      "promoted": false,
+      "promotion_move": null,
+      "result": "0-1",
+      "outcome": "CHECKMATE",
+      "plies": 38
+    },
+    {
+      "game": 3,
+      "seed": 1402,
+      "color": "white",
+      "promoted": true,
+      "promotion_move": 20,
+      "result": "1-0",
+      "outcome": "CHECKMATE",
+      "plies": 55
+    },
+    {
+      "game": 4,
+      "seed": 1403,
+      "color": "black",
+      "promoted": true,
+      "promotion_move": 25,
+      "result": "0-1",
+      "outcome": "CHECKMATE",
+      "plies": 66
+    },
+    {
+      "game": 5,
+      "seed": 1404,
+      "color": "white",
+      "promoted": false,
+      "promotion_move": null,
+      "result": "1-0",
+      "outcome": "CHECKMATE",
+      "plies": 39
+    },
+    {
+      "game": 6,
+      "seed": 1405,
+      "color": "black",
+      "promoted": true,
+      "promotion_move": 37,
+      "result": "0-1",
+      "outcome": "CHECKMATE",
+      "plies": 74
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "date_utc": "2026-12-15T11:41:14.472671+00:00",
+  "settings": {
+    "stockfish": "node_modules/stockfish/bin/stockfish-19-single.js",
+    "opponent_stockfish": null,
+    "opponent_skill": 0,
+    "opponent_movetime": 0.04,
+    "games": 10,
+    "seed": 900,
+    "movetime": 0.16,
+    "safety": 180,
+    "strength": 100,
+    "max_plies": 300,
+    "workers": 2,
+    "output": "results/full-stockfish19.json"
+  },
+  "rows": [
+    {
+      "game": 1,
+      "seed": 900,
+      "color": "white",
+      "promoted": true,
+      "promotion_move": 30,
+      "result": "1-0",
+      "outcome": "CHECKMATE",
+      "plies": 63
+    },
+    {
+      "game": 2,
+      "seed": 901,
+      "color": "black",
+      "promoted": true,
+      "promotion_move": 15,
+      "result": "0-1",
+      "outcome": "CHECKMATE",
+      "plies": 34
+    },
+    {
+      "game": 3,
+      "seed": 902,
+      "color": "white",
+      "promoted": true,
+      "promotion_move": 22,
+      "result": "1-0",
+      "outcome": "CHECKMATE",
+      "plies": 45
+    },
+    {
+      "game": 4,
+      "seed": 903,
+      "color": "black",
+      "promoted": true,
+      "promotion_move": 17,
+      "result": "0-1",
+      "outcome": "CHECKMATE",
+      "plies": 42
+    },
+    {
+      "game": 5,
+      "seed": 904,
+      "color": "white",
+      "promoted": true,
+      "promotion_move": 15,
+      "result": "1-0",
+      "outcome": "CHECKMATE",
+      "plies": 39
+    },
+    {
+      "game": 6,
+      "seed": 905,
+      "color": "black",
+      "promoted": true,
+      "promotion_move": 24,
+      "result": "0-1",
+      "outcome": "CHECKMATE",
+      "plies": 58
+    },
+    {
+      "game": 7,
+      "seed": 906,
+      "color": "white",
+      "promoted": true,
+      "promotion_move": 18,
+      "result": "1-0",
+      "outcome": "CHECKMATE",
+      "plies": 51
+    },
+    {
+      "game": 8,
+      "seed": 907,
+      "color": "black",
+      "promoted": true,
+      "promotion_move": 19,
+      "result": "0-1",
+      "outcome": "CHECKMATE",
+      "plies": 48
+    },
+    {
+      "game": 9,
+      "seed": 908,
+      "color": "white",
+      "promoted": true,
+      "promotion_move": 17,
+      "result": "1-0",
+      "outcome": "CHECKMATE",
+      "plies": 39
+    },
+    {
+      "game": 10,
+      "seed": 909,
+      "color": "black",
+      "promoted": true,
+      "promotion_move": 24,
+      "result": "0-1",
+      "outcome": "CHECKMATE",
+      "plies": 50
+    }
+  ]
+}

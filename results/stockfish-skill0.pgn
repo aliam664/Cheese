@@ -1,0 +1,65 @@
+[Event "Cheese vs random"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Cheese"]
+[Black "Stockfish-limited"]
+[Result "1-0"]
+[Seed "1400"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. Qe2 Qh4 5. d3 Qe7 6. Qxe4 Nc6 7. f4 f5 8. Nxc6 bxc6 9. Qxe7+ Bxe7 10. a4 Kd8 11. h4 c5 12. c3 Re8 13. Kf2 Bf6 14. Ra3 a5 15. Ra2 Re1 16. Kxe1 g6 17. g4 Ra6 18. b4 Re6+ 19. Kd1 Bb7 20. g5 Bxh1 21. gxf6 Rb6 22. f7 Rf6 23. f8=Q+ Rxf8 24. bxc5 Ke7 25. Bd2 Bd5 26. c4 g5 27. cxd5 Rb8 28. Na3 g4 29. Bxa5 Ra8 30. Bxc7 Rxa4 31. Bd6+ Kd8 32. Rb2 Ke8 33. c6 g3 34. c7 Ra8 35. Rb8+ Rxb8 36. cxb8=Q+ Kf7 37. h5 Kf6 38. Qf8# 1-0
+
+[Event "Cheese vs random"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Stockfish-limited"]
+[Black "Cheese"]
+[Result "0-1"]
+[Seed "1401"]
+
+1. d4 d5 2. e3 e6 3. Nf3 c5 4. c4 Nf6 5. Be2 a6 6. O-O Nc6 7. Ne5 Qc7 8. Nxc6 Qxc6 9. b3 Bd6 10. Re1 Qc7 11. Bb2 Bxh2+ 12. Kf1 h5 13. cxd5 h4 14. dxc5 h3 15. Bxf6 hxg2+ 16. Kxg2 exd5 17. Rh1 Bh3+ 18. Kf3 Qc8 19. Rxh2 Qg4# 0-1
+
+[Event "Cheese vs random"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Cheese"]
+[Black "Stockfish-limited"]
+[Result "1-0"]
+[Seed "1402"]
+
+1. e4 e6 2. d4 Bb4+ 3. c3 Bd6 4. h4 c5 5. e5 Be7 6. Qg4 Bf8 7. dxc5 b6 8. Na3 Nc6 9. Qg3 Bb7 10. Bd3 bxc5 11. Nf3 f6 12. Bxh7 Rxh7 13. Qg6+ Ke7 14. Qxh7 Qe8 15. Qxg8 Ba6 16. g4 Qg6 17. exf6+ Ke8 18. fxg7 Qe4+ 19. Be3 Ke7 20. gxf8=Q+ Rxf8 21. Qg5+ Ke8 22. O-O-O Be2 23. Qh5+ Rf7 24. Qxf7+ Kxf7 25. Ng5+ Kg6 26. Nxe4 c4 27. Rxd7 a6 28. h5# 1-0
+
+[Event "Cheese vs random"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Stockfish-limited"]
+[Black "Cheese"]
+[Result "0-1"]
+[Seed "1403"]
+
+1. e4 c5 2. Nc3 Nc6 3. Nge2 g6 4. d4 cxd4 5. Nxd4 Bg7 6. Nxc6 bxc6 7. a3 d6 8. Be2 a5 9. Rb1 a4 10. Be3 Nf6 11. O-O O-O 12. h3 Qa5 13. f4 Rd8 14. Qd2 Ba6 15. Bxa6 Qxa6 16. Rfd1 d5 17. Qd3 Qxd3 18. cxd3 d4 19. e5 Ne8 20. Rbc1 dxe3 21. g3 e2 22. Re1 Nc7 23. b4 axb3 24. a4 b2 25. Rc2 b1=Q 26. Nxb1 Rxd3 27. Kg2 Nd5 28. Kf2 f6 29. e6 f5 30. g4 Bd4+ 31. Kxe2 Nxf4+ 32. Kf1 Rxh3 33. a5 Rh1# 0-1
+
+[Event "Cheese vs random"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "Cheese"]
+[Black "Stockfish-limited"]
+[Result "1-0"]
+[Seed "1404"]
+
+1. e4 Nc6 2. d4 d5 3. Nc3 e6 4. e5 b6 5. Nce2 Bb7 6. c3 f6 7. Nf3 Qd7 8. a4 O-O-O 9. b4 h5 10. a5 Nh6 11. Nf4 fxe5 12. a6 exf4 13. axb7+ Kxb7 14. Ba6+ Kb8 15. Bb5 Nf5 16. Qa4 a6 17. h4 Nfxd4 18. Nxd4 Nxd4 19. Qxa6 Nxb5 20. Qa8# 1-0
+
+[Event "Cheese vs random"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Stockfish-limited"]
+[Black "Cheese"]
+[Result "0-1"]
+[Seed "1405"]
+
+1. e4 c5 2. Qh5 e6 3. a4 Nf6 4. Qe2 Be7 5. Nf3 d5 6. Nc3 Nc6 7. d3 e5 8. exd5 Nxd5 9. Bd2 Ndb4 10. Be3 Nd4 11. Nxd4 cxd4 12. Kd1 h5 13. Bd2 dxc3 14. Bxc3 Nc6 15. Qe4 a5 16. Ke1 f5 17. Qxc6+ bxc6 18. h4 g5 19. hxg5 h4 20. b3 f4 21. g6 f3 22. g7 Rg8 23. g3 h3 24. Rxh3 c5 25. Rh8 Kf7 26. b4 axb4 27. d4 e4 28. Bc4+ Be6 29. d5 Bxd5 30. Rd1 Bxc4 31. Rxd8 Raxd8 32. Be5 b3 33. Rxg8 bxc2 34. Rf8+ Bxf8 35. gxf8=Q+ Kxf8 36. Bd6+ Rxd6 37. a5 c1=Q# 0-1
